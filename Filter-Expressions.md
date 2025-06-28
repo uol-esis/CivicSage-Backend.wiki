@@ -13,15 +13,28 @@ country == 'UK' AND year > 2020 OR genre IN ['comedy', 'documentary', 'drama']
 This filter requires the movie to be from the United Kingdom and be made after 2020. The genre must be either
 comedy, documentary, or drama.
 
-As seen above, a filter expression consists of checks concatenated with `AND` or `OR`. Each of the checks has the name of the property to check on the left and a value on the right. Additionally, parenthesis can be used to group expressions.
+As seen above, a filter expression consists of expressions concatenated with `AND` or `OR`. Each expressions has the name of the property to check on the left and a value on the right. Additionally, parenthesis can be used to group expressions.
 
 ```
-country == 'UK' AND year > 2020 OR (genre IN ['comedy', 'documentary', 'drama'])
+country == 'UK' AND (year > 2020 OR genre IN ['comedy', 'documentary', 'drama'])
 ```
 
 # Metadata Keys
 
+Expression always use a metadata key on the left to check the content of. There is a predefined set of keys allowed here. This set is provided via the `/system/info` endpoint. Currently the following keys are allowed.
 
+| Metadata Key | SearchResult Field |
+| ------------ | ------------------ |
+| `file_name`  | `fileName`         |
+| `file_id`    | `fileId`           |
+| `title`      | `title`            |
+| `url`        | `url`              |
+
+Metadata provided as additional properties upon indexing, are returned directly at the root of the search result. However, these keys have to be prefixed with `additional_properties.`. So, if metadata with the key `foo` has been provided upon indexing, a filter for this property looks as follows.
+
+```
+additional_properties.foo == 'bar'
+```
 
 # Operands
 
