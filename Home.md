@@ -1,6 +1,6 @@
 Welcome to the CivicSage-Backend wiki!
 
-CiviSage is a tool to allow browsing your data with ease. You upload you documents to the tool, which then indexes the documents making it possible to allow semantic search on your data. Using existing standards, you can host all components of the tool locally, keeping all control over your files. Alternatively, you may use a decentralized approach to access AI components from external providers like openAI or Google.
+CiviSage is a tool to allow browsing your data with ease. You upload your documents to the tool, which then indexes the documents making it possible to allow semantic search on your data. Using existing standards, you can host all components of the tool locally, keeping all control over your files. Alternatively, you may use a decentralized approach to access AI components from external providers like openAI or Google.
 
 CivicSage offers:
 
