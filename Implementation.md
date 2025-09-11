@@ -39,6 +39,9 @@ to as a permanent file. A permanent file is embedded, shows up in searches and i
 is not embedded and does not show up in any lists. It is only used by chats as additional context provided in a user
 message.
 
+![Files](https://github.com/user-attachments/assets/732597f4-ae0b-4f10-884e-98e8df9a282a)
+
+
 ## Indexing, Listing, Deleting and Updating Sources
 
 ## Searching in Indexed Sources
