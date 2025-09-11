@@ -65,7 +65,34 @@ If a file is in the state `Permanent, Not Used by Chats` and a chat uses the fil
 
 These states define the lifecycle of a file.
 
+### Collisions
+
+Files are hashed using SHA-256 when they are uploaded.
+
+If a file is uploaded as temporary and a permanent file with the same hash already exists, the collision is ignored and
+the id of the existing file is returned. The file is not saved again in the object storage and the database. The
+existing file remains permanent.
+
+If a file is uploaded as permanent and a temporary file with the same hash already exists, the temporary file is
+upgraded to a permanent file. The id of the existing file is returned. The file is not saved again in the object storage
+and the database.
+
+If a file is uploaded as permanent and a permanent file with the same hash already exists, the collision is not ignored.
+An error is returned and the file is not saved again in the object storage and the database.
+
+If a file is uploaded as temporary and a temporary file with the same hash already exists, the collision is ignored and
+the id of the existing file is returned. The file is not saved again in the object storage and the database. The
+existing file remains temporary.
+
+## VectorStore
+
+Before
+
 ## Indexing, Listing, Deleting and Updating Sources
+
+Sources are handled by the `/index/file`, `/index/website` and `/sources` endpoints, which are implemented by the
+[`IndexController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/IndexController.java) and
+[`SourcesController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/SourcesController.java).
 
 ## Searching in Indexed Sources
 
