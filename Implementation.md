@@ -39,8 +39,31 @@ to as a permanent file. A permanent file is embedded, shows up in searches and i
 is not embedded and does not show up in any lists. It is only used by chats as additional context provided in a user
 message.
 
-![Files](https://github.com/user-attachments/assets/732597f4-ae0b-4f10-884e-98e8df9a282a)
+The following simplified diagram shows the possible states of a file and the transitions between them assuming there is
+only one chat using the file. The transitions are triggered by API calls. All calls reference the same file.
 
+![Files](https://github.com/user-attachments/assets/c812307f-25b7-47c8-b8cf-04035896f04e)
+
+If a file is uploaded, it is either temporary or not.
+
+If it is temporary, it is initially in the state
+`Temporary, Unsed`. In this state, it is not embedded and not used by any chat. This state is usually only used for a
+short time until the file is used in a chat. If no chat uses the file for a certain time, it is deleted in the cleanup
+process (see [Cleanup](#Cleanup)).
+
+If a chat uses the file, it transitions to the state `Temporary, Used by Chats`. In this state, it is still not
+embedded, but used by a chat. If the chat is deleted, the file is deleted as well. If the file was used by other
+chats, it is not deleted.
+
+If the file is uploaded again, but with `temporary` set to `false`, it transitions to the state `Permanent, Used by
+Chats`. In this state, it is embedded and used by a chat. If the chat is deleted, the file remains in the state
+`Permanent, Not Used by Chats`. This is also the default state for files that are uploaded with `temporary` set to
+`false`. In this state, the file is embedded and not used by any chat.
+
+If a file is in the state `Permanent, Not Used by Chats` and a chat uses the file, it transitions to the state
+`Permanent, Used by Chats`. If the file is deleted, it transitions to the state `Temporary, Used by Chats`.
+
+These states define the lifecycle of a file.
 
 ## Indexing, Listing, Deleting and Updating Sources
 
