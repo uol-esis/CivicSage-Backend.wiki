@@ -13,3 +13,6 @@ The backend can be divided into eight parts.
 7. A system endpoint providing basic information about the server and connected models
 8. Feedback
 
+## Uploading and Downloading Files
+
+[FileSource](../blob/main/java/de/uol/pgdoener/civicsage/business/source/FileSource.java)
