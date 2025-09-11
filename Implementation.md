@@ -15,4 +15,6 @@ The backend can be divided into eight parts.
 
 ## Uploading and Downloading Files
 
+Files are handled by the `/files` endpoint, which is implemented by the [`FilesController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/FilesController.java).
+
 [FileSource](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/business/source/FileSource.java)
