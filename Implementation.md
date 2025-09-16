@@ -42,7 +42,7 @@ message.
 The following simplified diagram shows the possible states of a file and the transitions between them assuming there is
 only one chat using the file. The transitions are triggered by API calls. All calls reference the same file.
 
-![Files](https://github.com/user-attachments/assets/c812307f-25b7-47c8-b8cf-04035896f04e)
+![Files state diagram](https://github.com/user-attachments/assets/c812307f-25b7-47c8-b8cf-04035896f04e)
 
 If a file is uploaded, it is either temporary or not.
 
@@ -86,7 +86,20 @@ existing file remains temporary.
 
 ## VectorStore
 
-Before
+To provide search results, the backend uses a vector store to handle embeddings and similarity search.
+The vector store and embedding model can be configured as described in the Configuration wiki page.
+By default, the vector store is implemented using MariaDB, but PostgreSQL can also be used, although it is not
+actively tested.
+
+Since the Spring AI VectorStore does not provide all methods needed our implementation, we created a
+[
+`VectorStoreExtension`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/business/embedding/VectorStoreExtension.java)
+interface, which has an implementation for each supported vector store.
+
+If you want to use a new vector store, you need to implement this interface for the new vector store.
+Furthermore, you need to update the
+[`AIProperties`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/autoconfigure/AIProperties.java) and the
+[`VectorStoreConfig`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/config/VectorStoreConfig.java).
 
 ## Indexing, Listing, Deleting and Updating Sources
 
@@ -94,13 +107,43 @@ Sources are handled by the `/index/file`, `/index/website` and `/sources` endpoi
 [`IndexController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/IndexController.java) and
 [`SourcesController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/SourcesController.java).
 
+### Indexing new Sources
+
+#### Files
+
+To index a file, first upload it via the `/files` endpoint. Then, use the returned `fileId` to index the file via the
+`/index/file` endpoint. The file is then embedded and added to the vector store. If the file was already indexed, an
+error is returned.
+
+The file is read using Spring AIs `DocumentReaders`. The reader is chosen based on the file extension. If the
+file extension is not supported, an error is returned. The
+[
+`DocumentReaderService`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/business/index/document/DocumentReaderService.java)
+handles this logic.
+
+#### Websites
+
+## Bootstrap-Indexing
+
+## Switching Embedding Model and Reindexing
+
 ## Searching in Indexed Sources
 
 ## Chat Interactions
 
-## Bootstrap-Indexing
+### Creating a Chat
+
+### Adding Embeddings
+
+### Sending Messages
+
+### Deleting a Chat
 
 ## Cleanup
+
+### Files
+
+### Chats
 
 ## System Endpoint
 
