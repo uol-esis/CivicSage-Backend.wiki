@@ -159,15 +159,61 @@ index a large file or website, the request can take a long time to complete, cau
 request returns as soon as the `Document`s have been read from the source. At this point we can assume that there should
 be no errors with the provided source.
 
+This executor also handles retries in case of errors, like hitting the rate limit of the embedding model. If an error
+occurs, the executor waits for a certain time and tries again. If the maximum number of retries is reached, the task is
+deferred and tried again later. This ensures that temporary errors do not cause the embedding to fail. If too many
+errors that are deemed unrecoverable occur, task executor thread is stopped. In this case data can be lost. A version
+of the `EmbeddingBacklog` that persists its data can be implemented in the future to avoid data loss.
+
 ### Listing Sources
+
+To list all indexed sources, use the `/sources` endpoint. This returns a list of all indexed sources.
+This includes files and websites. Temporary files are not included in this list.
+
+The `embedded` attribute of each source indicates, whether the source has been embedded and added to the vector store.
+If the source is not yet embedded, it is still in the `EmbeddingBacklog` or is currently being processed by the
+`EmbeddingTaskExecutor`.
 
 ### Updating Sources
 
+Currently, file sources cannot be updated.
+
+Websites can be updated via the `/sources/websites/update` endpoint. This fetches the website again, reads it and adds
+it to the `EmbeddingBacklog`. The old embeddings are deleted from the vector store. The new embeddings are added to the
+vector store once the website has been read and processed by the `EmbeddingTaskExecutor`. The request returns as soon as
+the website has been read and added to the backlog.
+
 ### Deleting Sources
 
-## Bootstrap-Indexing
+To delete a source, use the `/sources` endpoint. Files are handled as described in
+the [File States](#File-States) section.
+Websites are always deleted permanently. The embeddings are removed from the vector store and the source is removed from
+the database.
 
-## Switching Embedding Model and Reindexing
+### Bootstrap-Indexing
+
+The backend can index files from a directory on startup. This is called bootstrap-indexing. The directory is configured
+via the `civicsage.bootstrap.data.directory` property. This directory can be an absolute or relative path.
+If the property is not set or the directory does not exist, no files are indexed on startup.
+
+Each file in the directory is indexed as a permanent file. If a file was already indexed, it is skipped.
+The bootstrap-indexing is done asynchronously after the application has started. Thus, the application is available
+immediately after startup.
+
+Subdirectories are ignored.
+
+## Switching Embedding Model
+
+The embedding model can be configured via the properties described in the Configuration wiki page.
+If the embedding model is changed, between restarts of the application, the existing embeddings in the vector store are
+not valid anymore, since the similarity search is based on the embeddings from the specific model.
+
+### Reindexing
+
+If the application detects that the embedding model has changed, it automatically starts a reindexing process.
+This process reads all sources again and adds them to the `EmbeddingBacklog`. This is run after the bootstrap-indexing.
+The old embeddings are not deleted from the vector store. They are still in the old table and available if switched back
+to the old model. If sources are deleted, they are deleted from both tables.
 
 ## Searching in Indexed Sources
 
