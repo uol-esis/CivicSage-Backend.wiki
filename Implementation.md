@@ -107,7 +107,15 @@ Sources are handled by the `/index/file`, `/index/website` and `/sources` endpoi
 [`IndexController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/IndexController.java) and
 [`SourcesController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/SourcesController.java).
 
+In this project, the term `indexing` refers to the process of embedding a source and adding the embeddings to the vector
+store.
+
 ### Indexing new Sources
+
+Indexing of sources can be split in two parts. Reading the source and embedding it. One the source has been read, it is
+put into the `EmbeddingBacklog` to be embedded and added to the vector store. This is an asynchronous process.
+Thus, the indexing process returns immediately after adding the source to the backlog. The actual embedding and adding
+to the vector store is done in the background.
 
 #### Files
 
@@ -121,7 +129,41 @@ file extension is not supported, an error is returned. The
 `DocumentReaderService`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/business/index/document/DocumentReaderService.java)
 handles this logic.
 
+Then the read `Document`s are added to the `EmbeddingBacklog`.
+
 #### Websites
+
+To index a website, use the `/index/website` endpoint. The website is then fetched by the backend and embedded. This is
+also handled by the
+[
+`DocumentReaderService`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/business/index/document/DocumentReaderService.java).
+If the website could not be fetched, an error is returned. This can happen if the URL is invalid, the website is not
+reachable or if the website returns an error. This can also happen, if the website disallows crawling in any way.
+
+Currently, only HTML websites via `http` or `https` are supported. If the URL uses a different protocol, an error is
+returned. Also, if the url does not point to an HTML website, e.g. a PDF file, an error is returned.
+
+Then the read `Document`s are added to the `EmbeddingBacklog`.
+
+#### EmbeddingBacklog
+
+The [
+`EmbeddingBacklog`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/business/embedding/backlog/EmbeddingBacklog.java)
+is a queue-like structure that holds `Document`s to be embedded and added to the vector store. The backlog is processed
+by the [
+`EmbeddingTaskExecutor`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/business/embedding/EmbeddingTaskExecutor.java)
+in the background. The executor takes `Document`s from the backlog, embeds them and adds them to the vector store.
+
+This mechanism was necessary, because embedding and adding to the vector store can take a long time. If a user tries to
+index a large file or website, the request can take a long time to complete, causing a timeout.By using the backlog, the
+request returns as soon as the `Document`s have been read from the source. At this point we can assume that there should
+be no errors with the provided source.
+
+### Listing Sources
+
+### Updating Sources
+
+### Deleting Sources
 
 ## Bootstrap-Indexing
 
