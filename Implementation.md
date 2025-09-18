@@ -174,6 +174,9 @@ The `embedded` attribute of each source indicates, whether the source has been e
 If the source is not yet embedded, it is still in the `EmbeddingBacklog` or is currently being processed by the
 `EmbeddingTaskExecutor`.
 
+The API also supports filtering the list of sources via a filter expression. However, currently this is not implemented
+in the backend and will be ignored.
+
 ### Updating Sources
 
 Currently, file sources cannot be updated.
@@ -210,12 +213,36 @@ not valid anymore, since the similarity search is based on the embeddings from t
 
 ### Reindexing
 
-If the application detects that the embedding model has changed, it automatically starts a reindexing process.
+If the application upon startup detects that the embedding model has changed, it automatically starts a reindexing
+process.
 This process reads all sources again and adds them to the `EmbeddingBacklog`. This is run after the bootstrap-indexing.
 The old embeddings are not deleted from the vector store. They are still in the old table and available if switched back
 to the old model. If sources are deleted, they are deleted from both tables.
 
+This process can take a long time, depending on the number of sources and the speed of the embedding model.
+
+It also fetches the content of all websites again. This may lead to different content being indexed, if the website
+has changed since it was last indexed with the old model.
+
 ## Searching in Indexed Sources
+
+The `/search` endpoint is implemented by the
+[`SearchController`](../blob/dev/src/main/java/de/uol/pgdoener/civicsage/api/controller/SearchController.java). It
+handles searching in the indexed sources.
+
+The actual search is handled by the `VectorStore` and Spring AI.
+
+A search consists of a query, filter expression, page size and page number.
+The query is plain text.
+Filter expressions are described in the
+[Filter Expressions](https://github.com/uol-esis/CivicSage-Backend/wiki/Filter-Expressions) wiki page.
+The page size and page number are optional and default to 20 and 0 respectively.
+
+Filter expressions are validated before the search is executed. If the filter expression uses non-existing metadata
+keys, an error is returned. The valid metadata keys are provided by the `/system/info` endpoint.
+
+To improve performance for requests with the same query and filter expression but different page numbers, the backend
+caches the results of the similarity search including 4 pages.
 
 ## Chat Interactions
 
