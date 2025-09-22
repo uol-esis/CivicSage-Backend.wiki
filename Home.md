@@ -8,7 +8,7 @@ to access AI components from external providers like OpenAI or Google.
 CivicSage offers:
 
 - **semantic search**: Looking for a text section, but you don't remember the exact wording? Fear no more. Semantic
-  search allows you to simple ask a question to you data and the answers will include semantically relevant sections
+  search allows you to simply ask a question to your data and the answers will include semantically relevant sections
   from your information set.
 - **information summary**: Too many sections are relevant? No worries. Ask a LLM to summarize your search results in
   bullet points or any format you want.
