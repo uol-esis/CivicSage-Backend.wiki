@@ -52,4 +52,6 @@ containing files you want to be indexed on startup.
     * Security
     * Logging. (When is data from sources or chats logged? I actually don't know this myself. I have to check all log
       calls.)
+* How can I also deploy the frontend?
+    * Maybe just point to a frontend wiki page?
 * Example `docker-compose.yaml` file. This is already in the `docker` folder. Check if it is up to date and complete.
