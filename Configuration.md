@@ -8,11 +8,11 @@ The application requires a SQL database to store metadata, chat history and vect
 MariaDB. PostgreSQL support is included, but not tested. The database connection is configured via the following
 environment variables.
 
-| Environment Variable         | Default Value                           | Description                              | Possible Values    | Required |
-|------------------------------|-----------------------------------------|------------------------------------------|--------------------|----------|
-| `SPRING_DATASOURCE_URL`      | `jdbc:mariadb://localhost:3306/example` | The JDBC URL of the database.            | any valid JDBC URL | Yes      |
-| `SPRING_DATASOURCE_USERNAME` | `null`                                  | The username to connect to the database. | any valid username | Yes      |
-| `SPRING_DATASOURCE_PASSWORD` | `null`                                  | The password to connect to the database. | any valid password | Yes      |
+| Environment Variable         | Default Value | Example Values                          | Description                              | Possible Values    | Required |
+|------------------------------|---------------|-----------------------------------------|------------------------------------------|--------------------|----------|
+| `SPRING_DATASOURCE_URL`      | `null`        | `jdbc:mariadb://localhost:3306/example` | The JDBC URL of the database.            | any valid JDBC URL | Yes      |
+| `SPRING_DATASOURCE_USERNAME` | `null`        | `example`                               | The username to connect to the database. | any valid username | Yes      |
+| `SPRING_DATASOURCE_PASSWORD` | `null`        | `example`                               | The password to connect to the database. | any valid password | Yes      |
 
 ## Security
 
