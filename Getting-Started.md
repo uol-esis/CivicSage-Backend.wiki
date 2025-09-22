@@ -1,3 +1,8 @@
+# Getting Started
+
+This document will help you to get started with the CivicSage application. It covers both setting up a development
+environment and how to deploy the application.
+
 ## Development Environment
 
 You need the following:
@@ -23,3 +28,28 @@ application.
 
 You may update the `civicsage.bootstrap.data.directory` property in `application-dev.yaml` to point to a directory
 containing files you want to be indexed on startup.
+
+## How to Deploy
+
+### Docker (Recommended)
+
+* Requirements for the Server this should run on (Docker, ...?)
+* Where do I get the image from?
+* Which ports do I need to open?
+* Configuration (see configuration wiki page, you don't have to repeat everything, just point out the required parts)
+    * Database
+        * Which docker image?
+        * Configuration for this container (e.g. environment variables)
+        * Which ports to open?
+        * What volumes to mount?
+    * Object Storage
+        * Which docker image?
+        * Configuration for this container (e.g. environment variables and initial setup with: How to create a bucket?
+          and get access to it?)
+        * Which ports to open?
+        * What volumes to mount?
+    * LLM Access
+    * Security
+    * Logging. (When is data from sources or chats logged? I actually don't know this myself. I have to check all log
+      calls.)
+* Example `docker-compose.yaml` file. This is already in the `docker` folder. Check if it is up to date and complete.

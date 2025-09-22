@@ -110,3 +110,16 @@ variables.
 | Environment Variable         | Default Value                           | Description                       | Possible Values | Required |
 |------------------------------|-----------------------------------------|-----------------------------------|-----------------|----------|
 | `SPRING_CACHE_CAFFEINE_SPEC` | `maximumSize=50,expireAfterAccess=600s` | The Caffeine cache specification. | any valid spec  | No       |
+
+## Logging
+
+> [!WARNING]
+> Be cautious when setting the logging level to `DEBUG` or `TRACE` in a production environment, as this may lead to
+> performance degradation and potentially expose sensitive information in the logs.
+
+The logging level can be configured via the following environment variables.
+
+| Environment Variable                      | Default Value | Description                                                    | Possible Values                           | Required |
+|-------------------------------------------|---------------|----------------------------------------------------------------|-------------------------------------------|----------|
+| `LOGGING_LEVEL_ROOT`                      | `INFO`        | The logging level for the root logger.                         | `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR` | No       |
+| `LOGGING_LEVEL_DE_UOL_PGDOENER_CIVICSAGE` | `INFO`        | The logging level for the `de.uol.pgdoener.civicsage` package. | `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR` | No       |
