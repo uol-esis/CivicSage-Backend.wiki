@@ -20,7 +20,7 @@ You can set allowed CORS origins via the following environment variable.
 
 | Environment Variable                 | Default Value | Description                                                                   | Possible Values              | Required |
 |--------------------------------------|---------------|-------------------------------------------------------------------------------|------------------------------|----------|
-| `CIVICSAGE_SECURITY_ALLOWED_ORIGINS` | `*`           | A comma separated list of allowed CORS origins. Use `*` to allow all origins. | any valid CORS origin or `*` | Yes      |
+| `CIVICSAGE_SECURITY_ALLOWED-ORIGINS` | `*`           | A comma separated list of allowed CORS origins. Use `*` to allow all origins. | any valid CORS origin or `*` | Yes      |
 
 ## Object Storage
 
@@ -30,8 +30,8 @@ compatible storage should work. The object storage connection is configured via 
 | Environment Variable       | Default Value      | Description                                                                                    | Possible Values       | Required |
 |----------------------------|--------------------|------------------------------------------------------------------------------------------------|-----------------------|----------|
 | `CIVICSAGE_S3_URL`         | `null`             | The URL of the S3 compatible object storage.                                                   | any valid URL         | Yes      |
-| `CIVICSAGE_S3_ACCESS_KEY`  | `null`             | The access key to connect to the object storage.                                               | any valid access key  | Yes      |
-| `CIVICSAGE_S3_SECRET_KEY`  | `null`             | The secret key to connect to the object storage.                                               | any valid secret key  | Yes      |
+| `CIVICSAGE_S3_ACCESS-KEY`  | `null`             | The access key to connect to the object storage.                                               | any valid access key  | Yes      |
+| `CIVICSAGE_S3_SECRET-KEY`  | `null`             | The secret key to connect to the object storage.                                               | any valid secret key  | Yes      |
 | `CIVICSAGE_S3_REGION`      | `garage`           | The region of the bucket. This is required by some object storage providers.                   | any valid region      | No       |
 | `CIVICSAGE_S3_BUCKET_NAME` | `civicsage-bucket` | The name of the bucket to use in the object storage. If it does not exist, it will be created. | any valid bucket name | No       |
 
@@ -58,11 +58,11 @@ The default is the MariaDB VectorStore, which is configured via the following en
 | Environment Variable                                          | Default Value   | Description                                                                                                             | Possible Values                                  | Required |
 |---------------------------------------------------------------|-----------------|-------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|----------|
 | `CIVICSAGE_AI_VECTORSTORE_TYPE`                               | `mariadb`       | The type of database to store vectors in. (1)                                                                           | `mariadb`, `postgresql`                          | No       |
-| `CIVICSAGE_AI_VECTORSTORE_INITIALIZE_SCHEMA`                  | `true`          | Weather to initialize the database schema on startup.                                                                   | `true`, `false`                                  | No       |
-| `CIVICSAGE_AI_VECTORSTORE_REMOVE_EXISTING_VECTOR_STORE_TABLE` | `false`         | Whether to remove the existing vector store table if it exists.                                                         | `true`, `false`                                  | No       |
-| `CIVICSAGE_AI_VECTORSTORE_SCHEMA_NAME`                        | `null`          | The name of the schema to use for the vector store.                                                                     | any string or `null` for default from datasource | No       |
-| `CIVICSAGE_AI_VECTORSTORE_SCHEMA_VALIDATION`                  | `false`         | Enables schema and table name validation to ensure they are valid and existing objects.                                 | `true`, `false`                                  | No       |
-| `CIVICSAGE_AI_VECTORSTORE_TABLE_NAME_PREFIX`                  | `vector_store_` | The prefix for the table names in the vector store. This is used to create a unique table name based on the model name. | any string                                       | No       |
+| `CIVICSAGE_AI_VECTORSTORE_INITIALIZE-SCHEMA`                  | `true`          | Weather to initialize the database schema on startup.                                                                   | `true`, `false`                                  | No       |
+| `CIVICSAGE_AI_VECTORSTORE_REMOVE-EXISTING-VECTORSTORE-TABLE` | `false`         | Whether to remove the existing vector store table if it exists.                                                         | `true`, `false`                                  | No       |
+| `CIVICSAGE_AI_VECTORSTORE_SCHEMA-NAME`                        | `null`          | The name of the schema to use for the vector store.                                                                     | any string or `null` for default from datasource | No       |
+| `CIVICSAGE_AI_VECTORSTORE_SCHEMA-VALIDATION`                  | `false`         | Enables schema and table name validation to ensure they are valid and existing objects.                                 | `true`, `false`                                  | No       |
+| `CIVICSAGE_AI_VECTORSTORE_TABLE-NAME-PREFIX`                  | `vector_store_` | The prefix for the table names in the vector store. This is used to create a unique table name based on the model name. | any string                                       | No       |
 | `CIVICSAGE_AI_VECTORSTORE_DISTANCE`                           | `cosine`        | The distance metric to use for the vector store. MariaDB only supports `cosine` and `euclidean`.                        | `cosine`, `euclidean`, `negative_inner_product`  | No       |
 
 1.We are currently not testing the PostgreSQL vector store, so it may not work as expected.
@@ -77,10 +77,10 @@ The chat model can be configured via the following environment variables.
 | `SPRING_AI_OPENAI_CHAT_BASEURL`        | `http://localhost:12434/engines`                                                                                                                         | A URL pointing to an OpenAI compatible API hosting a chat model.               | any valid URL        | Yes      |
 | `SPRING_AI_OPENAI_CHAT_APIKEY`         | `test`                                                                                                                                                   | The authentication key for the API.                                            | any string           | Yes      |
 | `SPRING_AI_OPENAI_CHAT_OPTIONS_MODEL`  | `ai/smollm2`                                                                                                                                             | The name of the model to use for chat interactions.                            | any string           | Yes      |
-| `CIVICSAGE_CHAT_MODEL_CONTEXT_LENGTH`  | `8000`                                                                                                                                                   | The context length of the chat model in tokens.                                | any positive integer | Yes      |
-| `CIVICSAGE_CHAT_DEFAULT_SYSTEM_PROMPT` | see [`AIProperties`](https://github.com/uol-esis/CivicSage-Backend/blob/dev/src/main/java/de/uol/pgdoener/civicsage/autoconfigure/AIProperties.java#L22) | The default system prompt                                                      | any string           | No       |
-| `CIVICSAGE_CHAT_CHAT_LIFETIME`         | 4 days                                                                                                                                                   | The time after which a chat is deleted if it does not have any interactions.   | any duration         | No       |
-| `CIVICSAGE_CHAT_UNUSED_FILE_LIFETIME`  | 1 hour                                                                                                                                                   | The time after which a file is deleted if it is not used in a chat or indexed. | any duration         | No       |
+| `CIVICSAGE_CHAT_MODEL_CONTEXT-LENGTH`  | `8000`                                                                                                                                                   | The context length of the chat model in tokens.                                | any positive integer | Yes      |
+| `CIVICSAGE_CHAT_DEFAULT-SYSTEM-PROMPT` | see [`AIProperties`](https://github.com/uol-esis/CivicSage-Backend/blob/dev/src/main/java/de/uol/pgdoener/civicsage/autoconfigure/AIProperties.java#L22) | The default system prompt                                                      | any string           | No       |
+| `CIVICSAGE_CHAT_CHAT-LIFETIME`         | 4 days                                                                                                                                                   | The time after which a chat is deleted if it does not have any interactions.   | any duration         | No       |
+| `CIVICSAGE_CHAT_UNUSED-FILE-LIFETIME`  | 1 hour                                                                                                                                                   | The time after which a file is deleted if it is not used in a chat or indexed. | any duration         | No       |
 
 ## Upload Limits
 
