@@ -1,5 +1,5 @@
 This document describes the configuration options for the CivicSage backend application. The application is
-configured via environment variables. These properties are backed ba Springs configuration properties. The following
+configured via environment variables. These environment variables are backed by Springs configuration properties. The following
 sections describe the different configuration options.
 
 ## Database
